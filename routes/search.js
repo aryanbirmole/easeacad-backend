@@ -12,12 +12,13 @@ router.get('/', verifyToken, async (req, res) => {
   const term = `%${q.trim()}%`;
 
   const [subjects] = await db.query(
-    'SELECT id, name FROM subjects WHERE user_id = ? AND name LIKE ?',
+    'SELECT id, name, color FROM subjects WHERE user_id = ? AND name LIKE ?',
     [req.userId, term]
   );
 
   const [notes] = await db.query(
-    `SELECT notes.id, notes.title, notes.subject_id, subjects.name AS subject_name
+    `SELECT notes.id, notes.title, notes.subject_id, subjects.name AS subject_name,
+            subjects.color AS subject_color
      FROM notes
      JOIN subjects ON notes.subject_id = subjects.id
      WHERE subjects.user_id = ? AND notes.title LIKE ?`,
@@ -25,7 +26,8 @@ router.get('/', verifyToken, async (req, res) => {
   );
 
   const [tasks] = await db.query(
-    `SELECT tasks.id, tasks.title, tasks.subject_id, subjects.name AS subject_name
+    `SELECT tasks.id, tasks.title, tasks.subject_id, subjects.name AS subject_name,
+            subjects.color AS subject_color
      FROM tasks
      JOIN subjects ON tasks.subject_id = subjects.id
      WHERE subjects.user_id = ? AND tasks.title LIKE ?`,
@@ -33,7 +35,8 @@ router.get('/', verifyToken, async (req, res) => {
   );
 
   const [dates] = await db.query(
-    `SELECT important_dates.id, important_dates.title, important_dates.subject_id, subjects.name AS subject_name
+    `SELECT important_dates.id, important_dates.title, important_dates.subject_id,
+            subjects.name AS subject_name, subjects.color AS subject_color
      FROM important_dates
      JOIN subjects ON important_dates.subject_id = subjects.id
      WHERE subjects.user_id = ? AND important_dates.title LIKE ?`,
