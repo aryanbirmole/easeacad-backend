@@ -32,7 +32,7 @@ router.get('/upcoming', verifyToken, async (req, res) => {
   const days = parseInt(req.query.days) || 7;
 
   const [dates] = await db.query(
-    `SELECT important_dates.*, subjects.name AS subject_name
+    `SELECT important_dates.*, subjects.name AS subject_name, subjects.color AS subject_color
      FROM important_dates
      JOIN subjects ON important_dates.subject_id = subjects.id
      WHERE subjects.user_id = ?
@@ -49,7 +49,7 @@ router.get('/upcoming', verifyToken, async (req, res) => {
 // GET /api/dashboard/this-week
 router.get('/this-week', verifyToken, async (req, res) => {
   const [tasks] = await db.query(
-    `SELECT tasks.*, subjects.name AS subject_name
+    `SELECT tasks.*, subjects.name AS subject_name, subjects.color AS subject_color
      FROM tasks
      JOIN subjects ON tasks.subject_id = subjects.id
      WHERE subjects.user_id = ?
@@ -60,7 +60,7 @@ router.get('/this-week', verifyToken, async (req, res) => {
   );
 
   const [dates] = await db.query(
-    `SELECT important_dates.*, subjects.name AS subject_name
+    `SELECT important_dates.*, subjects.name AS subject_name, subjects.color AS subject_color
      FROM important_dates
      JOIN subjects ON important_dates.subject_id = subjects.id
      WHERE subjects.user_id = ?
